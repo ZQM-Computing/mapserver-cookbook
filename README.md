@@ -11,11 +11,11 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-A **MapServer cookbook** for fast OGC services from mapfiles, via MS4W. Patterns are drawn from the ZQM fleet's MapServer 5.2.0 installs via MS4W on all three Windows nodes. It is intended for Platform engineers who want a lean, fast map server next to GeoServer. Validate each pattern against your own data, software versions, and operating environment before adopting it.
+A **MapServer cookbook** for fast OGC services from mapfiles, via MS4W. Patterns are drawn from the ZQM fleet's MS4W 5.2.0 installs on all three Windows nodes; verify the MapServer binary version bundled with the target MS4W build before applying version-specific guidance. It is intended for Platform engineers who want a lean, fast map server next to GeoServer. Validate each pattern against your own data, software versions, and operating environment before adopting it.
 
 ## Repository role and status
 
-**Status:** Active, public — first mapfile pattern written with a local synthetic GeoJSON fixture. CI validates the mapfile contract and fixture; serving behavior still requires a MapServer/MS4W runtime check.
+**Status:** Active, public — first mapfile pattern written with a local synthetic GeoJSON fixture. CI checks the mapfile/fixture contract and renders a 640×480 image with the runner's packaged MapServer/GDAL tools. This does not verify an HTTP WMS endpoint, the fleet's MS4W bundle, or Windows service configuration.
 
 **What this repository is:** MapServer patterns — see the table below.
 
@@ -29,7 +29,7 @@ Platform engineers who want a lean, fast map server next to GeoServer.
 
 ## Prerequisites
 
-- MapServer 5.2.0 via MS4W
+- MS4W 5.2.0 (confirm the bundled MapServer binary version with `mapserv -v`)
 - PostGIS-backed Postgres for the layer pass (see postgis-cookbook)
 - Bash
 
@@ -55,7 +55,7 @@ mapserver-cookbook/
 
 ## Roadmap
 
-- Validate `demo.map` with the target MS4W/MapServer build and confirm `GetCapabilities` lists `sample_points`.
+- Validate `demo.map` with the target MS4W/MapServer build and confirm `GetCapabilities` lists `sample_points`; the CI render is not an HTTP WMS test.
 - Add WMS image requests and PostGIS layers after local service configuration and access controls are verified.
 
 ## Contributing
