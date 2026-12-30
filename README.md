@@ -28,6 +28,10 @@ Platform engineers who want a lean, fast map server next to GeoServer.
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - MS4W 5.2.0 (confirm the bundled MapServer binary version with `mapserv -v`)
