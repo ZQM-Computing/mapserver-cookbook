@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   static:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 30
     steps:
@@ -23,6 +24,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   render:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 30
     steps:
@@ -50,7 +52,7 @@ jobs:
       - name: Verify rendered artifact dimensions
         run: |
           gdalinfo -json "$RUNNER_TEMP/mapserver-demo.png" > "$RUNNER_TEMP/mapserver-demo.json"
-          python - "$RUNNER_TEMP/mapserver-demo.json" <<'PY'
+          python3 - "$RUNNER_TEMP/mapserver-demo.json" <<'PY'
           import json
           import sys
 
